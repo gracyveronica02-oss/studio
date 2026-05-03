@@ -9,6 +9,10 @@ export function StreakTimer() {
   const [seconds, setSeconds] = useState(0)
 
   useEffect(() => {
+    // Initial random start value to make it look active
+    setMinutes(18)
+    setSeconds(42)
+
     const interval = setInterval(() => {
       setSeconds((prev) => {
         if (prev === 59) {
@@ -19,15 +23,11 @@ export function StreakTimer() {
       })
     }, 1000)
 
-    // Initial random start value to make it look active
-    setMinutes(18)
-    setSeconds(42)
-
     return () => clearInterval(interval)
   }, [])
 
   return (
-    <Card className="relative overflow-hidden border-none shadow-lg bg-white/50 backdrop-blur-sm">
+    <Card className="relative overflow-hidden border-none shadow-lg bg-card/50 backdrop-blur-sm">
       <div className="absolute top-0 right-0 p-4 opacity-10">
         <Timer className="w-24 h-24 text-primary" />
       </div>
