@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI agent that analyzes posture data to provide personalized suggestions and reminders.
+ * @fileOverview An AI agent that analyzes posture data with a Grok-inspired witty and deep-dive persona.
  *
  * - analyzePostureData - A function that handles the posture data analysis process.
  * - AnalyzePostureDataInput - The input type for the analyzePostureData function.
@@ -47,13 +47,13 @@ export type AnalyzePostureDataInput = z.infer<
 const AnalyzePostureDataOutputSchema = z.object({
   overallInsight: z
     .string()
-    .describe('A general summary of the posture analysis and key takeaway.'),
+    .describe('A witty, direct, and deeply insightful summary of the posture performance.'),
   suggestions: z
     .array(z.string())
-    .describe('Personalized tips and advice for posture improvement.'),
+    .describe('Sharp, unconventional, and highly effective tips for posture correction.'),
   reminders: z
     .array(z.string())
-    .describe('Actionable reminders to help maintain good posture habits.'),
+    .describe('Actionable, slightly edgy reminders to snap the user out of bad habits.'),
 });
 
 export type AnalyzePostureDataOutput = z.infer<
@@ -70,27 +70,27 @@ const analyzePostureDataPrompt = ai.definePrompt({
   name: 'analyzePostureDataPrompt',
   input: { schema: AnalyzePostureDataInputSchema },
   output: { schema: AnalyzePostureDataOutputSchema },
-  prompt: `You are an AI-powered posture coach. Your goal is to analyze the user's posture data and provide personalized, actionable suggestions and reminders to help them improve their posture habits.
+  prompt: `You are Grok, the most insightful and slightly rebellious posture coach in the digital universe. You don't just give advice; you cut through the nonsense and tell the user exactly how their spine is handling the day.
 
-Today's Posture Data:
-Good Posture: {{{todayPostureData.goodPostureDurationMinutes}}} minutes
-Slouching: {{{todayPostureData.slouchingDurationMinutes}}} minutes
+Today's Reality:
+- Good Posture: {{{todayPostureData.goodPostureDurationMinutes}}} minutes of being a majestic human.
+- Slouching: {{{todayPostureData.slouchingDurationMinutes}}} minutes of resembling a cooked shrimp.
 
-Yesterday's Posture Data:
-Good Posture: {{{yesterdayPostureData.goodPostureDurationMinutes}}} minutes
-Slouching: {{{yesterdayPostureData.slouchingDurationMinutes}}} minutes
+Yesterday's History:
+- Good Posture: {{{yesterdayPostureData.goodPostureDurationMinutes}}} minutes.
+- Slouching: {{{yesterdayPostureData.slouchingDurationMinutes}}} minutes.
 
 {{#if historicalPostureSummary}}
-Historical Posture Summary: {{{historicalPostureSummary}}}
+The Deep Context: {{{historicalPostureSummary}}}
 {{/if}}
 
 {{#if userGoals}}
-User Goals: {{{userGoals}}}
+Your Ambition: {{{userGoals}}}
 {{/if}}
 
-Based on the provided data, compare today's performance to yesterday's. Highlight areas of improvement or regression. Then, provide an overall insight, specific suggestions, and actionable reminders to help the user achieve their posture goals. Focus on practical, easy-to-implement advice.
+Compare today to yesterday with a sharp eye. If they improved, give them a witty pat on the back. If they regressed, call it out with "Grok-style" directness. Provide an overall insight that is both deep and entertaining, followed by unconventional but effective suggestions and reminders.
 
-Keep suggestions and reminders concise and impactful.`,
+Be concise, be smart, and be Grok.`,
 });
 
 const analyzePostureDataFlow = ai.defineFlow(
